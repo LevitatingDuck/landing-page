@@ -106,8 +106,27 @@ function Navbar({ darkMode, onToggleTheme, language, onToggleLanguage, isLegalPa
 }
 
 function InboxPreview() {
-  return <div className="hero-product-preview relative mx-auto w-full max-w-[1080px] overflow-hidden rounded-[1.5rem] bg-[#04142d] shadow-[0_30px_70px_-24px_rgba(15,23,42,.38),0_12px_30px_-14px_rgba(37,99,235,.34)] transition-transform duration-500 hover:-translate-y-1">
-    <img src="/vmail-hero-blue.png" alt="Vmail desktop and mobile workspace with email, chat, and AI in one place" className="vmail-hero-image block aspect-[2.1] w-full object-cover object-center" />
+  const language = useContext(LanguageContext);
+  const [welcomeOpen, setWelcomeOpen] = useState(true);
+  return <div className="hero-product-preview relative mx-auto w-full max-w-[1080px] overflow-hidden rounded-[1.5rem] shadow-[0_30px_70px_-24px_rgba(15,23,42,.38),0_12px_30px_-14px_rgba(37,99,235,.34)] transition-transform duration-500 hover:-translate-y-1">
+    <img src="/feature-pics/pic5.png" alt={bilingual(language, 'Vmail inbox showing messages, folders, and connected workspace tools', 'صندوق وارد Vmail يعرض الرسائل والمجلدات وأدوات مساحة العمل')} className="block aspect-[2.1] w-full object-cover object-center" />
+    <AnimatePresence>
+      {welcomeOpen && <motion.div className="hero-preview-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .3 }}>
+        <motion.div className="hero-preview-welcome" initial={{ opacity: 0, y: 14, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: .98 }} transition={{ duration: .35, delay: .06 }}>
+          <div className="hero-preview-art" aria-hidden="true">
+            <span className="hero-preview-orbit hero-preview-orbit-one"/><span className="hero-preview-orbit hero-preview-orbit-two"/>
+            <span className="hero-preview-chip hero-preview-chip-vision">{bilingual(language, 'Draft replies faster', 'اكتب الردود بسرعة')}</span><span className="hero-preview-chip hero-preview-chip-vmeet">{bilingual(language, 'Meet in Vmail', 'اجتمع عبر Vmail')}</span>
+            <span className="hero-preview-chip hero-preview-chip-mcp">{bilingual(language, 'Connect AI tools', 'ربط أدوات AI')}</span><span className="hero-preview-chip hero-preview-chip-shared">{bilingual(language, 'Share conversations', 'مشاركة المحادثات')}</span>
+            <span className="hero-preview-chip hero-preview-chip-vchat">{bilingual(language, 'WhatsApp in Vmail', 'واتساب في Vmail')}</span><span className="hero-preview-chip hero-preview-chip-accounts">{bilingual(language, 'All inboxes together', 'كل الصناديق معاً')}</span><span className="hero-preview-chip hero-preview-chip-replies">{bilingual(language, 'Auto-reply routine mail', 'رد تلقائي')}</span>
+            <span className="hero-preview-vmail-mark"><img src="/vmail-app-mark.png" alt="" /></span>
+          </div>
+          <p className="hero-preview-eyebrow">{bilingual(language, 'A BETTER WAY TO STAY IN FLOW', 'طريقة أفضل لمتابعة يومك')}</p>
+          <h2>{bilingual(language, 'All your conversations, in one place.', 'كل محادثاتك في مكان واحد.')}</h2>
+          <p className="hero-preview-description">{bilingual(language, 'Bring email, WhatsApp, meetings, and helpful AI together in your Vmail workspace.', 'اجمع البريد الإلكتروني وواتساب والاجتماعات ومساعدة الذكاء الاصطناعي في مساحة Vmail واحدة.')}</p>
+          <a href="#work" className="hero-preview-action" onClick={() => setWelcomeOpen(false)}>{bilingual(language, 'Explore Vmail', 'اكتشف Vmail')} <span aria-hidden="true">→</span></a>
+        </motion.div>
+      </motion.div>}
+    </AnimatePresence>
   </div>;
 }
 function Hero() {

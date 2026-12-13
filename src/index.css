@@ -540,7 +540,3 @@ html[dir="rtl"] .feature-story-heading { direction:rtl; }
 .visual-playground-phone:hover { transform:rotate(5deg) translateY(-7px); box-shadow:none; }
 @media (max-width:1024px) { .visual-playground-phone { width:clamp(140px,17vw,170px); } }
 @media (max-width:767px) { .visual-playground-phone { right:5%; bottom:7%; width:clamp(125px,33vw,158px); border:0; border-radius:0; transform:rotate(3deg); } .visual-playground-phone:hover { transform:rotate(3deg) translateY(-5px); } }
-
-@media (max-width:520px) {
-  .hero-product-preview > img.vmail-hero-image { aspect-ratio: 1.5; object-fit: contain; background: #04142d; }
-}
